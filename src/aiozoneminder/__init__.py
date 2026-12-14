@@ -79,9 +79,10 @@ def create_client(
     ``host`` is the server URL: zm-api's address for v3 (for example
     ``http://zm.local:8080``, or ``http://zm.local/zm`` behind a proxy; a
     trailing ``/api/v3`` is dropped), or ZoneMinder's web path for v2 (for
-    example ``http://zm.local/zm``). ``zms_path`` says where API v2's nph-zms is,
-    when finding it after login isn't wanted. ``stream_scale`` (percent) and
-    ``stream_maxfps`` shrink and slow API v2's MJPEG. v3 ignores all three.
+    example ``http://zm.local/zm``; a trailing ``/api`` is dropped).
+    ``zms_path`` says where API v2's nph-zms is, when finding it after login
+    isn't wanted. ``stream_scale`` (percent) and ``stream_maxfps`` shrink and
+    slow API v2's MJPEG. v3 ignores all three.
     """
     if backend not in BACKENDS:
         raise ValueError(f"Unknown backend {backend!r}; use one of {BACKENDS}")

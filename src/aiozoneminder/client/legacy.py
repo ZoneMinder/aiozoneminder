@@ -98,6 +98,8 @@ _PTZ_NO_SPEED = {"home", "preset"}
 #: How long a monitor list's statuses and event counts are reused. The
 #: coordinator asks for them straight after the list, in the same poll.
 _MONITOR_LIST_TTL = 10.0
+#: The path every v2 endpoint starts with; a host ending in it is trimmed.
+_API_SUFFIX = "/api"
 
 #: consoleEvents interval for each EventSummary count, as zm-py sends them:
 #: ZoneMinder's periods are rolling, and "all" is a hundred years.
@@ -153,6 +155,10 @@ class ZoneMinderLegacyClient(ZoneMinderClient):
         ``stream_maxfps`` shrink and slow MJPEG to save bandwidth.
         """
         super().__init__(*args, **kwargs)
+        # The endpoints start with api/, so a URL ending in /api
+        # (http://host/zm/api) is taken as the server it belongs to.
+        if self._host.lower().endswith(_API_SUFFIX):
+            self._host = self._host[: -len(_API_SUFFIX)]
         self._stream_scale = stream_scale
         self._stream_maxfps = stream_maxfps
         #: Monitor id to the id of the server recording it, when not the main one.

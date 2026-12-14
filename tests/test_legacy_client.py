@@ -66,6 +66,22 @@ async def test_authenticate(client: ZoneMinderLegacyClient) -> None:
     assert client.authenticated is True
 
 
+@pytest.mark.parametrize("host", [f"{ZM}/api", f"{ZM}/api/"])
+async def test_a_host_that_ends_in_api_is_not_doubled(
+    session: aiohttp.ClientSession, host: str
+) -> None:
+    """A URL ending in /api is taken as the server it belongs to.
+
+    The endpoints already start with api/, so keeping the suffix sent the
+    login to /zm/api/api/host/login.json.
+    """
+    client = ZoneMinderLegacyClient(host, "admin", "hunter2", session)
+    with aioresponses() as mocked:
+        _login(mocked)
+        assert await client.authenticate() is True
+    assert client.host == ZM
+
+
 async def test_bad_credentials(client: ZoneMinderLegacyClient) -> None:
     """A rejected login raises ZMAuthenticationError."""
     with aioresponses() as mocked:
