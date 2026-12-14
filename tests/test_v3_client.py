@@ -1269,6 +1269,32 @@ async def test_paths_behind_a_proxy_prefix_are_not_doubled(
     assert url == "http://zm.local/zm/api/v3/whep/abc"
 
 
+@pytest.mark.parametrize(
+    "host", ["http://zm.local/zm/api/v3", "http://zm.local/zm/api/v3/"]
+)
+async def test_a_host_that_ends_in_api_v3_is_not_doubled(
+    session: aiohttp.ClientSession, mocked: aioresponses, host: str
+) -> None:
+    """A URL copied from the browser, ending in /api/v3, is taken as the server.
+
+    The endpoints already start with api/v3/, so keeping the suffix sent the
+    login to /zm/api/v3/api/v3/auth/login (404).
+    """
+    mocked.post(
+        "http://zm.local/zm/api/v3/auth/login",
+        payload={
+            "access_token": "access-token",
+            "refresh_token": "refresh-token",
+            "token_type": "Bearer",
+            "expire_in": 600,
+        },
+    )
+    client = ZoneMinderV3Client(host, "admin", "secret", session)
+
+    assert await client.authenticate() is True
+    assert client.host == "http://zm.local/zm"
+
+
 async def test_paths_without_a_proxy_prefix_are_unchanged(
     session: aiohttp.ClientSession,
 ) -> None:
