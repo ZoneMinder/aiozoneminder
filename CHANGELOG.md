@@ -29,3 +29,6 @@ First release, extracted from the zm-homeassistant Home Assistant integration.
   `server.public_prefix` set): paths zm-api writes with the prefix, such as a
   WHEP session's `Location`, no longer get it twice, so ICE candidates and
   session closes reach zm-api.
+- API v3: a server URL that ends in `/api/v3` (`http://host/zm/api/v3`, as
+  copied from a browser) is taken as the server it belongs to. It used to send
+  every request to `/api/v3/api/v3/...`, so logging in failed with a 404.
