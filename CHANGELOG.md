@@ -34,3 +34,6 @@ First release, extracted from the zm-homeassistant Home Assistant integration.
   every request to `/api/v3/api/v3/...`, so logging in failed with a 404.
 - API v2: likewise, a server URL that ends in `/api` (`http://host/zm/api`) is
   taken as the server instead of sending requests to `/api/api/...`.
+- Login errors say why when the server does: a user with API access turned
+  off (API v2), or a user name zm-api refuses (API v3, 400), no longer reads
+  as "Invalid username or password".
