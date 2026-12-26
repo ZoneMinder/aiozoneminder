@@ -104,6 +104,8 @@ _RTSP_LINK_TTL = timedelta(days=7)
 _RTSP_LINK_RENEW = timedelta(days=1)
 #: After the server says RTSP is unavailable, wait this long before asking again.
 _RTSP_RETRY = timedelta(minutes=10)
+#: The path every v3 endpoint starts with; a host ending in it is trimmed.
+_API_V3_SUFFIX = "/api/v3"
 #: zm-api refuses an alarm cause longer than this many bytes.
 _ALARM_CAUSE_MAX = 31
 
@@ -144,6 +146,10 @@ class ZoneMinderV3Client(ZoneMinderClient):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         """Initialize the client."""
         super().__init__(*args, **kwargs)
+        # The endpoints start with api/v3/, so a URL copied from the browser
+        # (http://host/zm/api/v3) is taken as the server it belongs to.
+        if self._host.lower().endswith(_API_V3_SUFFIX):
+            self._host = self._host[: -len(_API_V3_SUFFIX)]
         self._access_token: str | None = None
         self._refresh_token: str | None = None
         self._token_expires: datetime | None = None
