@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-27)
 
 First release, extracted from the zm-homeassistant Home Assistant integration.
 
